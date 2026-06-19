@@ -1,0 +1,25 @@
+[project]
+name = "smart_recruitment"
+version = "0.1.0"
+description = "Smart_Recruitment using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]==1.14.7",
+    "pypdf>=6.13.3",
+]
+
+[project.scripts]
+smart_recruitment = "smart_recruitment.main:run"
+run_crew = "smart_recruitment.main:run"
+train = "smart_recruitment.main:train"
+replay = "smart_recruitment.main:replay"
+test = "smart_recruitment.main:test"
+run_with_trigger = "smart_recruitment.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

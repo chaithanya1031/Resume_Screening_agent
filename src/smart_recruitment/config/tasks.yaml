@@ -1,0 +1,146 @@
+resume_screening_task:
+  description: >
+    Analyze the following candidate resume:
+
+    {resume}
+
+    Extract:
+    - Candidate Name
+    - Education
+    - Skills
+    - Certifications
+    - Projects
+    - Work Experience
+    - Achievements
+    - Domain Expertise
+
+    Create a structured candidate profile.
+  expected_output: >
+    A structured candidate profile containing all relevant candidate
+    information formatted in markdown.
+  agent: resume_screening_specialist
+
+skill_matching_task:
+  description: >
+    Review the candidate profile and compare it against the provided
+    job description.
+
+    Identify matching skills, missing skills, transferable skills,
+    strengths, and weaknesses. Evaluate how closely the candidate's
+    qualifications align with the target role.
+
+    Calculate an overall skill compatibility assessment.
+  expected_output: >
+    A detailed skill matching report containing:
+    - Matching Skills
+    - Missing Skills
+    - Transferable Skills
+    - Candidate Strengths
+    - Candidate Weaknesses
+    - Job Fit Assessment
+    - Overall Skill Match Evaluation
+
+    Formatted as markdown without '```'
+  agent: skill_matching_analyst
+
+
+experience_evaluation_task:
+  description: >
+    Evaluate the candidate's work experience, internships, projects,
+    leadership roles, and professional achievements.
+
+    Determine the relevance of the candidate's experience to the target
+    position and assess whether their background demonstrates the
+    required expertise and growth potential.
+
+    Highlight significant accomplishments and identify areas that may
+    require further validation during interviews.
+  expected_output: >
+    A comprehensive experience evaluation report containing:
+    - Experience Relevance Assessment
+    - Career Progression Analysis
+    - Project Impact Evaluation
+    - Leadership and Teamwork Indicators
+    - Key Accomplishments
+    - Potential Concerns
+    - Overall Experience Evaluation
+
+    Formatted as markdown without '```'
+  agent: experience_evaluation_expert
+
+
+interview_question_generation_task:
+  description: >
+    Conduct a live, interactive interview with the candidate based on their profile,
+    skill matching results, and experience evaluation.
+
+    Ask the candidate 3 to 5 questions one-by-one using the 'Ask Interview Question' tool.
+    Each question should address their specific strengths, experience, or identified skill gaps.
+    Wait for the candidate's answer before asking the next question.
+
+    Compile the full interview transcript containing the questions asked, the answers provided,
+    and your assessment of their responses.
+  expected_output: >
+    A comprehensive interview report containing:
+    - The list of questions asked and the candidate's answers
+    - An evaluation of each response (clarity, depth, and correctness)
+    - Key observations from the interview
+    - A summary of the candidate's performance during the interview
+  agent: interview_question_designer
+
+
+candidate_ranking_task:
+  description: >
+    Consolidate findings from the resume screening, skill matching,
+    experience evaluation, and the interactive interview transcript.
+
+    Assess the candidate's suitability for the target position and
+    provide a hiring recommendation supported by evidence gathered
+    throughout the entire recruitment process, including the quality of
+    their answers during the interview.
+
+    Categorize the candidate as:
+    - Strong Hire
+    - Hire
+    - Consider
+    - Reject
+
+    Justify the recommendation clearly.
+  expected_output: >
+    A candidate assessment summary containing:
+    - Candidate Suitability Analysis
+    - Key Strengths
+    - Skill Gaps
+    - Hiring Risks (including interview performance concerns)
+    - Recommendation Category
+    - Confidence Assessment
+    - Final Hiring Recommendation
+
+    Formatted as markdown without '```'
+  agent: candidate_ranking_specialist
+
+
+recruitment_report_task:
+  description: >
+    Compile all recruitment findings into a final hiring report for
+    the hiring manager.
+
+    Summarize candidate qualifications, skill alignment, experience
+    relevance, interactive interview performance (including key answers),
+    and hiring recommendation in a professional and actionable format.
+
+    Ensure the report is suitable for direct review by HR teams and
+    hiring managers.
+  expected_output: >
+    A comprehensive recruitment report containing:
+    - Candidate Overview
+    - Education Summary
+    - Skills Assessment
+    - Experience Evaluation
+    - Interactive Interview Summary & Key Answers
+    - Strengths and Weaknesses
+    - Hiring Recommendation
+    - Next Steps
+
+    Formatted as markdown without '```'
+  agent: recruitment_report_analyst
